@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div id="conflict-banner" class="alert alert-warning d-none" role="alert"></div>
+
+<section id="patient-view" class="d-none">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">My Appointments</h4>
+        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#request-modal">
+            Request Appointment
+        </button>
+    </div>
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Date / Time</th>
+                <th>Provider</th>
+                <th>Type</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="patient-appointments-body"></tbody>
+    </table>
+</section>
+
+<section id="provider-view" class="d-none">
+    <h4 class="mb-3">Appointments</h4>
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Date / Time</th>
+                <th>Patient</th>
+                <th>Type</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="provider-appointments-body"></tbody>
+    </table>
+</section>
+
+<div class="accordion mt-4" id="notifications-accordion">
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#notifications-panel">
+                Notifications (dev log)
+            </button>
+        </h2>
+        <div id="notifications-panel" class="accordion-collapse collapse" data-bs-parent="#notifications-accordion">
+            <div class="accordion-body">
+                <table class="table table-sm">
+                    <thead><tr><th>Channel</th><th>Recipient</th><th>Message</th><th>Status</th><th>When</th></tr></thead>
+                    <tbody id="notifications-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Request appointment modal (patient) -->
+<div class="modal fade" id="request-modal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Request an Appointment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="request-form">
+                    <div class="mb-3">
+                        <label class="form-label">Provider</label>
+                        <select id="request-provider" class="form-select" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Appointment Type</label>
+                        <input type="text" id="request-type" class="form-control" placeholder="Checkup, Follow-up..." required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Preferred Date &amp; Time</label>
+                        <input type="datetime-local" id="request-start" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Reason for Visit</label>
+                        <textarea id="request-reason" class="form-control" rows="2"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="request-submit" class="btn btn-primary">Submit Request</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reschedule modal (provider) -->
+<div class="modal fade" id="reschedule-modal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Reschedule Appointment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="reschedule-request-id">
+                <input type="hidden" id="reschedule-version">
+                <div class="mb-3">
+                    <label class="form-label">New Date &amp; Time</label>
+                    <input type="datetime-local" id="reschedule-start" class="form-control" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="reschedule-submit" class="btn btn-primary">Save New Time</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- History modal (shared) -->
+<div class="modal fade" id="history-modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Appointment History</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul id="history-list" class="list-group"></ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
