@@ -8,7 +8,7 @@ This project uses a human-readable decision log, separate from Claude's internal
 
 - **Turn on**: say "turn on agent" (or "turn on agent for this project") → Claude starts appending entries to the log for the rest of the session.
 - **Turn off**: say "turn off agent" → Claude stops appending.
-- **Status**: currently **ON**, mode **full transcript** (enabled 2026-08-09, switched to full-transcript mode 2026-08-09).
+- **Status**: currently **OFF** (was ON, mode full transcript, enabled 2026-08-09; turned off 2026-08-10).
 - **Log file**: `logs/decision-log.md`
 - **Modes**:
   - *Decision log* (default when first turned on): timestamp, question/topic, options presented, choice made, reasoning.
