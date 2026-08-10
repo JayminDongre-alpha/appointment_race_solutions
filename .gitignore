@@ -6,3 +6,5 @@ appointments.db
 *.egg-info/
 .claude/
 .playwright-mcp/
+/docs/solution-and-scaling.md
+/docs/design-patterns-and-solid.md
