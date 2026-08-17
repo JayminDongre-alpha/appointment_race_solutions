@@ -32,7 +32,9 @@ CREATE TABLE IF NOT EXISTS appointment_request (
 
 CREATE INDEX IF NOT EXISTS ix_request_patient ON appointment_request(patient_id);
 CREATE INDEX IF NOT EXISTS ix_request_provider_slot ON appointment_request(provider_id, requested_start_at);
-
+CREATE UNIQUE INDEX IF NOT EXISTS ux_appointment_request
+    ON appointment_request(patient_id, provider_id, requested_start_at)
+    WHERE status = 'confirmed';
 -- Append-only concurrency ledger. A reschedule creates a NEW row rather than mutating one.
 -- The partial UNIQUE index is the schema-level lock: SQLite refuses a second 'locked' row
 -- for the same provider+slot, unconditionally, regardless of application logic.
